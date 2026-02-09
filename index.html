@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ismigul's Books - Sizning Sevimli Kitob Do'koningiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdf6f0 0%, #fff5f7 100%);
+            color: #2d2d2d;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo span {
+            color: #fff0f5;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 50px 12px 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa5c5 100%);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-icon {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #ff6b9d;
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b9d;
+        }
+
+        /* Hero Banners */
+        .hero-banners {
+            margin: 2rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .banner:hover {
+            transform: translateY(-5px);
+        }
+
+        .banner.new {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .banner.bestseller {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .banner.discount {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .banner h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #ff6b9d;
+        }
+
+        .filter-group select {
+            padding: 10px 15px;
+            border: 2px solid #ffe0e8;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            background: white;
+        }
+
+        /* Books Grid */
+        .books-section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #ff6b9d;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(255, 107, 157, 0.2);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d2d2d;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-author {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-genre {
+            display: inline-block;
+            background: #ffe0e8;
+            color: #ff6b9d;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .book-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 0.8rem;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.1rem;
+        }
+
+        .rating-count {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .book-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+        }
+
+        .book-status {
+            color: #43e97b;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .book-status.out-of-stock {
+            color: #ff4757;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-direction: column;
+        }
+
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa5c5 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ff6b9d;
+            border: 2px solid #ff6b9d;
+        }
+
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: #ff6b9d;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            align-items: center;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-total {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #ff6b9d;
+            text-align: right;
+        }
+
+        .cart-total h3 {
+            color: #ff6b9d;
+            font-size: 1.5rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 15px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Recommendations */
+        .recommendations {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe0e8 100%);
+            padding: 3rem 0;
+            margin: 3rem 0;
+            border-radius: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2d2d2d 0%, #4a4a4a 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h3 {
+            color: #ffa5c5;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .book-cover {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Ismigul's <span>Books</span></div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Kitob nomi, muallifi yoki janri bo'yicha qidiring...">
+                    <button onclick="searchBooks()">Qidirish</button>
+                </div>
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒 Savat
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a onclick="filterByCategory('all')">Barcha Kitoblar</a></li>
+                <li><a onclick="filterByCategory('roman')">Romanlar</a></li>
+                <li><a onclick="filterByCategory('fantastika')">Fantastika</a></li>
+                <li><a onclick="filterByCategory('psixologiya')">Psixologiya</a></li>
+                <li><a onclick="filterByCategory('bolalar')">Bolalar Adabiyoti</a></li>
+                <li><a onclick="filterByCategory('klassika')">Klassika</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Banners -->
+    <div class="container">
+        <div class="hero-banners">
+            <div class="banner new" onclick="filterByCategory('yangi')">
+                <h2>✨ Yangi Kitoblar</h2>
+                <p>Eng so'nggi nashrlar bilan tanishing</p>
+            </div>
+            <div class="banner bestseller" onclick="filterByCategory('bestseller')">
+                <h2>🌟 Bestsellerlar</h2>
+                <p>Eng ko'p o'qiladigan kitoblar</p>
+            </div>
+            <div class="banner discount" onclick="filterByCategory('chegirma')">
+                <h2>💝 Maxsus Chegirmalar</h2>
+                <p>50% gacha chegirmalar!</p>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <label>Saralash:</label>
+                <select id="sortSelect" onchange="sortBooks()">
+                    <option value="popular">Ommabopligi bo'yicha</option>
+                    <option value="rating">Reyting bo'yicha</option>
+                    <option value="price-low">Arzon narxdan</option>
+                    <option value="price-high">Qimmat narxdan</option>
+                    <option value="name">Nomi bo'yicha</option>
+                </select>
+
+                <label>Janr:</label>
+                <select id="genreSelect" onchange="filterByGenre()">
+                    <option value="all">Barchasi</option>
+                    <option value="roman">Roman</option>
+                    <option value="fantastika">Fantastika</option>
+                    <option value="psixologiya">Psixologiya</option>
+                    <option value="bolalar">Bolalar Adabiyoti</option>
+                    <option value="klassika">Klassika</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Books Section -->
+        <div class="books-section">
+            <h2 class="section-title">📚 Bizning Kitoblar To'plamimiz</h2>
+            <div class="books-grid" id="booksGrid"></div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations">
+            <div class="container">
+                <h2 class="section-title">💕 Sizga Tavsiya Qilamiz</h2>
+                <div class="books-grid" id="recommendationsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Savatingiz</h2>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Jami: <span id="totalPrice">0</span> so'm</h3>
+                <button class="checkout-btn" onclick="checkout()">✅ Xarid qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ismigul's Books</h3>
+                    <p>Sizning sevimli kitob do'koningiz</p>
+                    <p>📍 Toshkent, O'zbekiston</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Aloqa</h3>
+                    <p>📞 +998 93 373 32 00</p>
+                    <p>✉️ info@ismigulsbooks.uz</p>
+                    <p>🕐 Har kuni 9:00 - 21:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Yetkazib Berish</h3>
+                    <p>🚚 Toshkent bo'ylab - BEPUL</p>
+                    <p>📦 Viloyatlarga - 3-5 kun</p>
+                    <p>💳 To'lov: naqd va karta</p>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.8;">© 2026 Founder Khurshidbek. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Books Data
+        const books = [
+            {
+                id: 1,
+                title: "Mehrobdan Chayon",
+                author: "Abdulla Qodiriy",
+                genre: "klassika",
+                category: "bestseller",
+                price: 45000,
+                rating: 4.9,
+                reviews: 245,
+                image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop",
+                status: "available",
+                description: "O'zbek klassik adabiyotining durdonasi"
+            },
+            {
+                id: 2,
+                title: "Kichkina Shahzoda",
+                author: "Antoine de Saint-Exupéry",
+                genre: "bolalar",
+                category: "bestseller",
+                price: 38000,
+                rating: 4.8,
+                reviews: 189,
+                image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Bolalar va kattalar uchun hikmat to'la kitob"
+            },
+            {
+                id: 3,
+                title: "1984",
+                author: "George Orwell",
+                genre: "fantastika",
+                category: "klassika",
+                price: 52000,
+                rating: 4.7,
+                reviews: 312,
+                image: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Distopik janrning eng mashhur asari"
+            },
+            {
+                id: 4,
+                title: "Ruhiy Zararlar",
+                author: "Sigmund Freud",
+                genre: "psixologiya",
+                category: "yangi",
+                price: 48000,
+                rating: 4.6,
+                reviews: 156,
+                image: "https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Psixologiya asoslari haqida"
+            },
+            {
+                id: 5,
+                title: "Yulduzlardagi Nosozlik",
+                author: "John Green",
+                genre: "roman",
+                category: "bestseller",
+                price: 42000,
+                rating: 4.9,
+                reviews: 428,
+                image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Yosh qizlar uchun eng sevimli roman"
+            },
+            {
+                id: 6,
+                title: "O'tkan Kunlar",
+                author: "Abdulla Qodiriy",
+                genre: "klassika",
+                category: "bestseller",
+                price: 46000,
+                rating: 4.8,
+                reviews: 267,
+                image: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=400&h=600&fit=crop",
+                status: "available",
+                description: "O'zbek adabiyotining yuksak namunasi"
+            },
+            {
+                id: 7,
+                title: "Garri Potter va Falsafa Toshi",
+                author: "J.K. Rowling",
+                genre: "fantastika",
+                category: "bestseller",
+                price: 55000,
+                rating: 5.0,
+                reviews: 512,
+                image: "https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Sehrli dunyoga sayohat"
+            },
+            {
+                id: 8,
+                title: "Faxriy",
+                author: "Abdulla Qahhor",
+                genre: "roman",
+                category: "klassika",
+                price: 39000,
+                rating: 4.7,
+                reviews: 198,
+                image: "https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Hayotiy voqealarga asoslangan roman"
+            },
+            {
+                id: 9,
+                title: "Odamlar Qanday O'ylaydi",
+                author: "Dale Carnegie",
+                genre: "psixologiya",
+                category: "yangi",
+                price: 51000,
+                rating: 4.9,
+                reviews: 389,
+                image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Odamlar bilan muloqot san'ati"
+            },
+            {
+                id: 10,
+                title: "Cho'lpon Bolalar Ensiklopediyasi",
+                author: "Turli Mualliflar",
+                genre: "bolalar",
+                category: "yangi",
+                price: 62000,
+                rating: 4.8,
+                reviews: 145,
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Bolalar uchun qiziqarli ma'lumotlar"
+            },
+            {
+                id: 11,
+                title: "Ikki Eshik Orasi",
+                author: "O'tkir Hoshimov",
+                genre: "roman",
+                category: "bestseller",
+                price: 44000,
+                rating: 4.9,
+                reviews: 334,
+                image: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Zamonaviy o'zbek romanining namunasi"
+            },
+            {
+                id: 12,
+                title: "Sariq Devni Minib",
+                author: "Xudoyberdi To'xtaboyev",
+                genre: "bolalar",
+                category: "chegirma",
+                price: 28000,
+                rating: 4.7,
+                reviews: 167,
+                image: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=400&h=600&fit=crop",
+                status: "available",
+                description: "Bolalar uchun sarguzasht hikoyasi",
+                discount: true
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            displayBooks(books);
+            displayRecommendations();
+            updateCartCount();
+        });
+
+        // Display Books
+        function displayBooks(booksToDisplay) {
+            const grid = document.getElementById('booksGrid');
+            grid.innerHTML = booksToDisplay.map(book => `
+                <div class="book-card">
+                    <img src="${book.image}" alt="${book.title}" class="book-cover">
+                    <div class="book-genre">${getGenreName(book.genre)}</div>
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">👤 ${book.author}</div>
+                    <div class="book-rating">
+                        <span class="stars">${'⭐'.repeat(Math.round(book.rating))}</span>
+                        <span class="rating-count">(${book.reviews})</span>
+                    </div>
+                    <div class="book-price">${book.price.toLocaleString()} so'm</div>
+                    <div class="book-status ${book.status === 'available' ? '' : 'out-of-stock'}">
+                        ${book.status === 'available' ? '✅ Mavjud' : '❌ Tugagan'}
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn btn-primary" onclick="addToCart(${book.id})">🛒 Savatchaga</button>
+                        <button class="btn btn-secondary" onclick="buyNow(${book.id})">⚡ Hoziroq olish</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Display Recommendations
+        function displayRecommendations() {
+            const recommended = books.sort((a, b) => b.rating - a.rating).slice(0, 4);
+            const grid = document.getElementById('recommendationsGrid');
+            grid.innerHTML = recommended.map(book => `
+                <div class="book-card">
+                    <img src="${book.image}" alt="${book.title}" class="book-cover">
+                    <div class="book-genre">${getGenreName(book.genre)}</div>
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">👤 ${book.author}</div>
+                    <div class="book-rating">
+                        <span class="stars">${'⭐'.repeat(Math.round(book.rating))}</span>
+                        <span class="rating-count">(${book.reviews})</span>
+                    </div>
+                    <div class="book-price">${book.price.toLocaleString()} so'm</div>
+                    <div class="book-actions">
+                        <button class="btn btn-primary" onclick="addToCart(${book.id})">🛒 Savatchaga</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Genre Names
+        function getGenreName(genre) {
+            const names = {
+                'roman': 'Roman',
+                'fantastika': 'Fantastika',
+                'psixologiya': 'Psixologiya',
+                'bolalar': 'Bolalar',
+                'klassika': 'Klassika'
+            };
+            return names[genre] || genre;
+        }
+
+        // Search Books
+        function searchBooks() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = books.filter(book => 
+                book.title.toLowerCase().includes(searchTerm) ||
+                book.author.toLowerCase().includes(searchTerm) ||
+                book.genre.toLowerCase().includes(searchTerm)
+            );
+            displayBooks(filtered);
+        }
+
+        // Filter by Category
+        function filterByCategory(category) {
+            currentFilter = category;
+            if (category === 'all') {
+                displayBooks(books);
+            } else {
+                const filtered = books.filter(book => book.category === category);
+                displayBooks(filtered);
+            }
+        }
+
+        // Filter by Genre
+        function filterByGenre() {
+            const genre = document.getElementById('genreSelect').value;
+            if (genre === 'all') {
+                displayBooks(books);
+            } else {
+                const filtered = books.filter(book => book.genre === genre);
+                displayBooks(filtered);
+            }
+        }
+
+        // Sort Books
+        function sortBooks() {
+            const sortBy = document.getElementById('sortSelect').value;
+            let sorted = [...books];
+            
+            switch(sortBy) {
+                case 'rating':
+                    sorted.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'price-low':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    sorted.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+                default:
+                    sorted.sort((a, b) => b.reviews - a.reviews);
+            }
+            
+            displayBooks(sorted);
+        }
+
+        // Add to Cart
+        function addToCart(bookId) {
+            const book = books.find(b => b.id === bookId);
+            const existingItem = cart.find(item => item.id === bookId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...book, quantity: 1 });
+            }
+            
+            updateCartCount();
+            alert(`✅ "${book.title}" savatchaga qo'shildi!`);
+        }
+
+        // Buy Now
+        function buyNow(bookId) {
+            const book = books.find(b => b.id === bookId);
+            cart = [{ ...book, quantity: 1 }];
+            updateCartCount();
+            toggleCart();
+        }
+
+        // Toggle Cart
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+            updateCartDisplay();
+        }
+
+        // Update Cart Display
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const totalPrice = document.getElementById('totalPrice');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #888; padding: 2rem;">Savatingiz bo\'sh 😊</p>';
+                totalPrice.textContent = '0';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <div style="font-weight: bold;">${item.title}</div>
+                        <div style="color: #888; font-size: 0.9rem;">${item.author}</div>
+                        <div style="color: #ff6b9d; font-weight: bold; margin-top: 0.5rem;">
+                            ${item.price.toLocaleString()} so'm × ${item.quantity}
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" style="background: #ff4757; color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+                        🗑️
+                    </button>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalPrice.textContent = total.toLocaleString();
+        }
+
+        // Remove from Cart
+        function removeFromCart(bookId) {
+            cart = cart.filter(item => item.id !== bookId);
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Update Cart Count
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('❌ Savatingiz bo\'sh!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const message = `
+🎉 Xaridingiz uchun rahmat!
+
+📦 Buyurtma ma'lumotlari:
+${cart.map(item => `• ${item.title} (${item.quantity} dona)`).join('\n')}
+
+💰 Jami: ${total.toLocaleString()} so'm
+
+📞 Tez orada siz bilan bog'lanamiz!
+🚚 Yetkazib berish: 1-3 ish kuni
+
+Yana xarid qilishingizni kutamiz! 💕
+            `;
+            
+            alert(message);
+            cart = [];
+            updateCartCount();
+            toggleCart();
+        }
+
+        // Search on Enter
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchBooks();
+        });
+    </script>
+</body>
+</html>
